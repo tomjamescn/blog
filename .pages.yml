@@ -49,7 +49,6 @@ content:
         type: date
         options:
           format: 'yyyy-MM-dd'
-          default: ''
       - name: description
         label: 摘要
         type: text
