@@ -1,0 +1,93 @@
+# Pages CMS 配置（https://pagescms.org）
+# 网页后台地址：https://app.pagescms.org  → 选择本仓库 → 直接编辑
+media:
+  input: public/images
+  output: /images
+  categories:
+    - image
+  rename: safe
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    subfolders: true
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields:
+        - title
+        - published
+        - category
+        - draft
+      sort:
+        - published
+        - title
+      search:
+        - title
+        - tags
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: published
+        label: 发布日期
+        type: date
+        required: true
+        options:
+          format: 'yyyy-MM-dd'
+      - name: updated
+        label: 更新日期
+        type: date
+        options:
+          format: 'yyyy-MM-dd'
+          default: ''
+      - name: description
+        label: 摘要
+        type: text
+        description: 首页卡片和 SEO 描述里显示的一段话
+      - name: image
+        label: 封面图
+        type: image
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: category
+        label: 分类
+        type: string
+      - name: draft
+        label: 草稿
+        type: boolean
+        description: 打开时文章不会出现在站点上
+      - name: lang
+        label: 语言
+        type: string
+        hidden: true
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: about
+    label: 关于页
+    type: file
+    path: src/content/spec/about.md
+    fields:
+      - name: body
+        label: 内容
+        type: rich-text
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    allowCustomMessage: true
